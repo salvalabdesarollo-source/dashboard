@@ -18,7 +18,7 @@ import {
 const WRAPPED_YEAR = 2026;
 const NEXT_YEAR = 2027;
 const CAMPAIGN_TZ = "America/Chihuahua";
-const CAMPAIGN_START = "2026-12-22";
+const CAMPAIGN_START = "2026-12-21";
 const CAMPAIGN_END = "2026-12-31";
 
 type WrappedRanking = {

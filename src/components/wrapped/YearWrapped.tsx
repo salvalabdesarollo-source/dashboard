@@ -173,6 +173,68 @@ const SLIDE_LOTTIE: Record<string, DentalLottieName> = {
   loading: "mirror",
 };
 
+const USER_LOTTIES: DentalLottieName[] = [
+  "fairy",
+  "mirror",
+  "chair",
+  "dentist",
+  "germs",
+  "crown",
+];
+
+function WrappedCenterAnimations({
+  slideId,
+  compact = false,
+}: {
+  slideId: string;
+  compact?: boolean;
+}) {
+  const startIndex = Math.max(
+    0,
+    USER_LOTTIES.indexOf(SLIDE_LOTTIE[slideId] ?? "fairy"),
+  );
+  const [tick, setTick] = useState(0);
+
+  useEffect(() => {
+    setTick(0);
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    if (reduceMotion) return;
+    const timer = window.setInterval(() => {
+      setTick((value) => value + 1);
+    }, 2200);
+    return () => window.clearInterval(timer);
+  }, [slideId]);
+
+  const featured = USER_LOTTIES[(startIndex + tick) % USER_LOTTIES.length];
+
+  return (
+    <div className="mb-1 flex w-full shrink-0 flex-col items-center">
+      <DentalLottie
+        key={featured}
+        name={featured}
+        className={
+          compact
+            ? "wrapped-lottie-bob h-20 w-20 sm:h-24 sm:w-24"
+            : "wrapped-lottie-bob h-24 w-24 sm:h-28 sm:w-28"
+        }
+      />
+      <div className="mt-1 flex max-w-full items-center justify-center gap-0.5 px-1 sm:gap-1">
+        {USER_LOTTIES.map((name) => (
+          <DentalLottie
+            key={name}
+            name={name}
+            className={`h-8 w-8 sm:h-9 sm:w-9 ${
+              name === featured ? "opacity-100" : "opacity-80"
+            }`}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function getWrappedCampaignDate(date = new Date()) {
   const parts = new Intl.DateTimeFormat("en-CA", {
     timeZone: CAMPAIGN_TZ,
@@ -940,7 +1002,7 @@ export function YearWrappedProvider({
 
               {loading && (
                 <div className="wrapped-fade-up relative z-10 flex h-full flex-col items-center justify-center text-center">
-                  <DentalLottie name="mirror" className="mb-3 h-28 w-28" />
+                  <WrappedCenterAnimations slideId="loading" />
                   <p className="text-base font-semibold">Estamos armando tu año. Gracias por esperar.</p>
                 </div>
               )}
@@ -966,9 +1028,9 @@ export function YearWrappedProvider({
                   key={current.id}
                   className="wrapped-slide-in relative z-10 flex h-full min-h-0 flex-col items-center justify-center overflow-hidden text-center"
                 >
-                  <DentalLottie
-                    name={SLIDE_LOTTIE[current.id] ?? "happy"}
-                    className="mb-2 h-28 w-28 shrink-0 sm:h-32 sm:w-32"
+                  <WrappedCenterAnimations
+                    slideId={current.id}
+                    compact={current.kind === "hours" || current.kind === "rank"}
                   />
                   <p className="wrapped-fade-up max-w-full px-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/75 sm:text-[11px]">
                     {current.kicker}

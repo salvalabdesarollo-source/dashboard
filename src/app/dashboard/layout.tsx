@@ -5,6 +5,10 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import FcmNotificationsProvider from "@/components/FcmNotificationsProvider";
+import {
+  YearWrappedButton,
+  YearWrappedProvider,
+} from "@/components/wrapped/YearWrapped";
 import { RefreshProvider, useRefresh } from "@/contexts/RefreshContext";
 import { clearStoredAuth, getStoredAuth, type AuthUser } from "@/lib/auth";
 import { clearFcmTokenOnBackend } from "@/lib/fcm";
@@ -67,6 +71,7 @@ function DashboardContent({ children }: { children: React.ReactNode }) {
   };
 
   return (
+    <YearWrappedProvider user={user}>
     <div className="min-h-screen bg-slate-50">
       <FcmNotificationsProvider enabled={Boolean(user)} />
       <div className="min-h-screen md:grid md:grid-cols-[260px_1fr]">
@@ -107,8 +112,11 @@ function DashboardContent({ children }: { children: React.ReactNode }) {
           <div className="mt-auto rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm">
             <p className="font-semibold text-slate-900">{user?.username}</p>
             <p className="text-slate-500">{roleLabel}</p>
+            <div className="mt-4">
+              <YearWrappedButton />
+            </div>
             <button
-              className="mt-4 w-full rounded-lg border border-slate-200 bg-white py-2 text-sm font-semibold text-slate-600 transition hover:border-slate-300 hover:text-slate-900"
+              className="mt-2 w-full rounded-lg border border-slate-200 bg-white py-2 text-sm font-semibold text-slate-600 transition hover:border-slate-300 hover:text-slate-900"
               onClick={onLogout}
               type="button"
             >
@@ -133,13 +141,16 @@ function DashboardContent({ children }: { children: React.ReactNode }) {
                   {activeLabel ?? "Panel"}
                 </h2>
               </div>
-              <button
-                className="ml-4 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600"
-                onClick={onLogout}
-                type="button"
-              >
-                Salir
-              </button>
+              <div className="ml-4 flex flex-col items-stretch gap-2">
+                <button
+                  className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600"
+                  onClick={onLogout}
+                  type="button"
+                >
+                  Salir
+                </button>
+                <YearWrappedButton compact />
+              </div>
             </div>
 
             <div className="hidden flex-1 items-center justify-between md:flex">
@@ -227,6 +238,7 @@ function DashboardContent({ children }: { children: React.ReactNode }) {
         </main>
       </div>
     </div>
+    </YearWrappedProvider>
   );
 }
 

@@ -24,3 +24,223 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+@keyframes wrapped-orb-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -24px, 0) scale(1.12);
+  }
+}
+
+@keyframes wrapped-orb-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-22px, 16px, 0) scale(1.08);
+  }
+}
+
+@keyframes wrapped-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes wrapped-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.72);
+  }
+  70% {
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes wrapped-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+@keyframes wrapped-confetti {
+  0% {
+    transform: translateY(-12vh) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) rotate(540deg);
+    opacity: 0.15;
+  }
+}
+
+@keyframes wrapped-pulse-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+@keyframes wrapped-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(36px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes wrapped-bar-fill {
+  from {
+    width: 0%;
+  }
+}
+
+@keyframes wrapped-medal {
+  0% {
+    opacity: 0;
+    transform: rotate(-12deg) scale(0.6);
+  }
+  70% {
+    transform: rotate(4deg) scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+@keyframes wrapped-sparkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes wrapped-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes wrapped-ring {
+  from {
+    stroke-dashoffset: 283;
+  }
+}
+
+.wrapped-orb-a {
+  animation: wrapped-orb-a 8s ease-in-out infinite;
+}
+
+.wrapped-orb-b {
+  animation: wrapped-orb-b 10s ease-in-out infinite;
+}
+
+.wrapped-fade-up {
+  animation: wrapped-fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.wrapped-pop {
+  animation: wrapped-pop 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.wrapped-shimmer {
+  background-size: 200% 200%;
+  animation: wrapped-shimmer 4s linear infinite;
+}
+
+.wrapped-confetti-piece {
+  animation-name: wrapped-confetti;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+.wrapped-pulse-ring {
+  animation: wrapped-pulse-ring 1.8s ease-out infinite;
+}
+
+.wrapped-slide-in {
+  animation: wrapped-slide-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.wrapped-bar-fill {
+  animation: wrapped-bar-fill 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.wrapped-medal {
+  animation: wrapped-medal 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.wrapped-sparkle {
+  animation: wrapped-sparkle 1.8s ease-in-out infinite;
+}
+
+.wrapped-float {
+  animation: wrapped-float 2.4s ease-in-out infinite;
+}
+
+.wrapped-ring {
+  animation: wrapped-ring 1.2s ease-out both;
+}
+
+.wrapped-lottie,
+.wrapped-lottie > div,
+.wrapped-lottie svg,
+.wrapped-lottie canvas {
+  background: transparent !important;
+}
+
+.wrapped-lottie-bob {
+  animation: wrapped-float 2.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wrapped-orb-a,
+  .wrapped-orb-b,
+  .wrapped-fade-up,
+  .wrapped-pop,
+  .wrapped-shimmer,
+  .wrapped-confetti-piece,
+  .wrapped-pulse-ring,
+  .wrapped-slide-in,
+  .wrapped-bar-fill,
+  .wrapped-medal,
+  .wrapped-sparkle,
+  .wrapped-float,
+  .wrapped-ring,
+  .wrapped-lottie-bob {
+    animation: none !important;
+  }
+}
